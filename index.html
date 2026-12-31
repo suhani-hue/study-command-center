@@ -1,0 +1,457 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Suhani's Study Command Center</title>
+<link rel="stylesheet" href="styles.css" />
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+
+<!-- Background grid + orbs -->
+<div class="bg-grid"></div>
+<div class="bg-orb orb-1"></div>
+<div class="bg-orb orb-2"></div>
+<div class="bg-orb orb-3"></div>
+
+<div class="app-shell">
+
+  <!-- ====== SIDEBAR ====== -->
+  <aside class="sidebar" id="sidebar">
+    <div class="brand">
+      <div class="brand-icon">
+        <svg viewBox="0 0 24 24" fill="none" width="24" height="24">
+          <path d="M13 2L4.5 13.5h6.5L10 22l9-12.5h-6.5L13 2z" fill="currentColor"/>
+        </svg>
+      </div>
+      <div class="brand-text">
+        <h1>SUHANI</h1>
+        <p>Study Command Center</p>
+      </div>
+    </div>
+
+    <nav class="nav">
+      <button class="nav-btn active" data-view="home">
+        <span class="nav-icon">◈</span><span>Dashboard</span>
+      </button>
+      <button class="nav-btn" data-view="planner">
+        <span class="nav-icon">▤</span><span>Syllabus</span>
+      </button>
+      <button class="nav-btn" data-view="analysis">
+        <span class="nav-icon">◐</span><span>Analytics</span>
+      </button>
+      <button class="nav-btn" data-view="settings">
+        <span class="nav-icon">⚙</span><span>Settings</span>
+      </button>
+    </nav>
+
+    <div class="sidebar-footer">
+      <div class="mascot-card">
+        <div class="mascot-glow"></div>
+        <div class="mascot">⚡</div>
+        <p class="mascot-quote" id="sidebarQuote">Stay focused, train hard.</p>
+      </div>
+      <p class="version">v2.0 · class 12 · PCM</p>
+    </div>
+  </aside>
+
+  <!-- ====== MAIN ====== -->
+  <main class="main">
+
+    <!-- TOP BAR -->
+    <header class="topbar">
+      <button class="menu-toggle" id="menuToggle" aria-label="Toggle menu">☰</button>
+      <div class="greeting">
+        <p class="greet-tag">▸ TODAY</p>
+        <h2 id="greetingText">Hi, Suhani</h2>
+        <p id="dateText"></p>
+      </div>
+      <div class="topbar-right">
+        <span class="save-status" id="saveStatus">● Auto-save</span>
+        <div class="topbar-hours">
+          <div class="hours-ring-wrap">
+            <svg class="hours-ring" viewBox="0 0 60 60">
+              <circle class="ring-bg" cx="30" cy="30" r="26"/>
+              <circle class="ring-fg" id="hoursRing" cx="30" cy="30" r="26"/>
+            </svg>
+            <div class="hours-ring-text">
+              <strong id="hoursText">0h</strong>
+              <small id="hoursTargetText">/ 6h</small>
+            </div>
+          </div>
+          <p class="hours-label">Training</p>
+        </div>
+      </div>
+    </header>
+
+    <!-- ====== HOME VIEW ====== -->
+    <section class="view active" id="view-home">
+
+      <!-- Countdown Row -->
+      <div class="countdown-row">
+        <div class="countdown-card primary">
+          <div class="cc-icon">
+            <svg viewBox="0 0 24 24" fill="none" width="28" height="28">
+              <circle cx="12" cy="12" r="10" stroke="currentColor" stroke-width="2"/>
+              <circle cx="12" cy="12" r="6" stroke="currentColor" stroke-width="2"/>
+              <circle cx="12" cy="12" r="2" fill="currentColor"/>
+            </svg>
+          </div>
+          <div class="cc-body">
+            <p class="cc-label">▸ MAIN GOAL</p>
+            <h3 id="mainGoalLabel">Complete PCM Syllabus</h3>
+            <p class="cc-date" id="mainGoalDate">by 31 August</p>
+            <div class="cc-countdown" id="mainGoalCountdown">-- days</div>
+          </div>
+        </div>
+        <div class="countdown-grid">
+          <div class="countdown-card">
+            <p class="cc-tag">1st Term</p>
+            <p class="cc-date-sm" id="exam1Date">20 Jul</p>
+            <p class="cc-countdown-sm" id="exam1Countdown">--</p>
+          </div>
+          <div class="countdown-card">
+            <p class="cc-tag">Quarterly</p>
+            <p class="cc-date-sm" id="exam2Date">15 Sep</p>
+            <p class="cc-countdown-sm" id="exam2Countdown">--</p>
+          </div>
+          <div class="countdown-card">
+            <p class="cc-tag">Half Yearly</p>
+            <p class="cc-date-sm" id="exam3Date">14 Dec</p>
+            <p class="cc-countdown-sm" id="exam3Countdown">--</p>
+          </div>
+          <div class="countdown-card">
+            <p class="cc-tag">Pre-Board</p>
+            <p class="cc-date-sm" id="exam4Date">11 Jan</p>
+            <p class="cc-countdown-sm" id="exam4Countdown">--</p>
+          </div>
+          <div class="countdown-card">
+            <p class="cc-tag">Annual</p>
+            <p class="cc-date-sm" id="exam5Date">After Feb</p>
+            <p class="cc-countdown-sm" id="exam5Countdown">--</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Hours Logger + Motivation -->
+      <div class="home-grid">
+        <div class="card logger-card">
+          <div class="card-head">
+            <h3>◴ Log Today's Hours</h3>
+            <span class="badge" id="todayHoursTarget">Target: 7h</span>
+          </div>
+          <div class="logger-display">
+            <span class="logger-big" id="todayHoursDisplay">0.0h</span>
+            <div class="logger-bar"><div class="logger-bar-fill" id="todayHoursBar"></div></div>
+          </div>
+          <div class="logger-quick">
+            <button class="quick-add-btn" data-add="0.5">+0.5h</button>
+            <button class="quick-add-btn" data-add="1">+1h</button>
+            <button class="quick-add-btn" data-add="1.5">+1.5h</button>
+            <button class="quick-add-btn" data-add="2">+2h</button>
+          </div>
+          <div class="logger-manual">
+            <input type="number" id="logHoursInput" step="0.25" min="0" max="24" placeholder="Hours (e.g. 2.5)"/>
+            <button class="btn btn-primary" id="logAddHours">+ Add</button>
+            <button class="btn btn-secondary" id="logSetHours">Set</button>
+          </div>
+          <button class="btn btn-ghost btn-sm" id="logResetToday">↺ Reset today</button>
+          <p class="logger-note">Log honestly. The numbers don't lie.</p>
+        </div>
+
+        <div class="card motivation-card">
+          <div class="card-head">
+            <h3>⚡ Coach's Command</h3>
+            <button class="btn btn-mini" id="newMessage">New ↻</button>
+          </div>
+          <div class="motivation-box" id="motivationBox">
+            <p id="motivationText">Loading strict coaching message...</p>
+          </div>
+          <div class="motivation-tips">
+            <div class="tip"><span>📵</span><p>Phone in another room.</p></div>
+            <div class="tip"><span>🧠</span><p>25-min focused blocks.</p></div>
+            <div class="tip"><span>💪</span><p>Discipline > motivation.</p></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Streak Bar -->
+      <div class="card streak-card">
+        <div class="card-head">
+          <h3><span id="streakFlame">💤</span> Discipline Streak</h3>
+          <div class="streak-counters">
+            <div class="streak-counter">
+              <span class="sc-label">Current</span>
+              <span class="sc-value" id="streakCurrent">0</span>
+            </div>
+            <div class="streak-counter">
+              <span class="sc-label">Best</span>
+              <span class="sc-value alt" id="streakBest">0</span>
+            </div>
+          </div>
+        </div>
+        <div class="streak-bar" id="streakBar"></div>
+        <div class="streak-legend">
+          <span class="sl-item"><span class="sl-dot streak-hit"></span>Target hit</span>
+          <span class="sl-item"><span class="sl-dot streak-near"></span>Close (70%+)</span>
+          <span class="sl-item"><span class="sl-dot streak-low"></span>Logged but low</span>
+          <span class="sl-item"><span class="sl-dot streak-miss"></span>Missed</span>
+          <span class="sl-spacer"></span>
+          <span class="sl-info">Last 30 days · hit your daily target to keep the streak alive 🔥</span>
+        </div>
+      </div>
+
+      <!-- Week stats -->
+      <div class="card week-card">
+        <div class="card-head">
+          <h3>📅 This Week</h3>
+          <span class="week-total-tag">Total: <strong id="weekTotal">0h</strong></span>
+        </div>
+        <div class="week-stats" id="weekStats"></div>
+      </div>
+
+      <!-- Subject snapshots -->
+      <div class="card">
+        <div class="card-head"><h3>📈 PCM Progress Snapshot</h3></div>
+        <div class="subject-snapshot" id="homeSubjectSnapshots"></div>
+      </div>
+
+    </section>
+
+    <!-- ====== PLANNER VIEW ====== -->
+    <section class="view" id="view-planner">
+
+      <div class="card">
+        <div class="card-head">
+          <h3>▣ Weekly Schedule</h3>
+          <p class="muted">Auto-generated from your school &amp; coaching timings</p>
+        </div>
+        <div class="schedule-legend">
+          <span class="legend-item"><span class="dot school"></span>School</span>
+          <span class="legend-item"><span class="dot coaching"></span>Coaching</span>
+          <span class="legend-item"><span class="dot study"></span>Study Block</span>
+          <span class="legend-item"><span class="dot rest"></span>Rest</span>
+        </div>
+        <div class="schedule-grid" id="scheduleGrid"></div>
+      </div>
+
+      <div class="card">
+        <div class="card-head">
+          <h3>📚 Detailed Syllabus Tracker</h3>
+          <div class="subject-tabs" id="subjectTabs">
+            <button class="stab active" data-subject="chemistry">Chemistry</button>
+            <button class="stab" data-subject="physics">Physics</button>
+            <button class="stab" data-subject="maths">Maths</button>
+            <button class="stab" data-subject="english">English</button>
+            <button class="stab" data-subject="hindi">Hindi</button>
+          </div>
+        </div>
+        <div class="subject-progress-bar">
+          <div class="sp-fill" id="spFill"></div>
+          <span class="sp-text" id="spText">0%</span>
+        </div>
+        <p class="planner-tip">▸ Click any chapter to expand. Tick concepts, formulas, derivations, and questions one by one. Add custom items via the "+ Add" form.</p>
+        <div class="chapters-list" id="chaptersList"></div>
+      </div>
+
+    </section>
+
+    <!-- ====== ANALYSIS VIEW ====== -->
+    <section class="view" id="view-analysis">
+
+      <div class="analysis-head">
+        <div class="card overall-card">
+          <p class="overall-tag">▸ OVERALL</p>
+          <h3>PCM Completion</h3>
+          <div class="big-ring-wrap">
+            <svg class="ring ring-big" viewBox="0 0 120 120">
+              <circle class="ring-bg ring-bg-big" cx="60" cy="60" r="52"/>
+              <circle class="ring-fg ring-fg-big" id="overallRing" cx="60" cy="60" r="52"/>
+            </svg>
+            <div class="big-ring-text">
+              <strong id="overallPct">0%</strong>
+              <small>COMPLETE</small>
+            </div>
+          </div>
+          <p class="trend-text" id="trendText">Loading trend...</p>
+        </div>
+
+        <div class="subject-rings">
+          <div class="card ring-card">
+            <h4>PHYSICS</h4>
+            <div class="ring-wrap">
+              <svg class="ring" viewBox="0 0 120 120">
+                <circle class="ring-bg" cx="60" cy="60" r="52"/>
+                <circle class="ring-fg ring-physics" id="ringPhysics" cx="60" cy="60" r="52"/>
+              </svg>
+              <div class="ring-text"><strong id="pctPhysics">0%</strong></div>
+            </div>
+            <p class="ring-sub">Qs: <span id="qsPhysics">0/0</span></p>
+          </div>
+          <div class="card ring-card">
+            <h4>CHEMISTRY</h4>
+            <div class="ring-wrap">
+              <svg class="ring" viewBox="0 0 120 120">
+                <circle class="ring-bg" cx="60" cy="60" r="52"/>
+                <circle class="ring-fg ring-chemistry" id="ringChemistry" cx="60" cy="60" r="52"/>
+              </svg>
+              <div class="ring-text"><strong id="pctChemistry">0%</strong></div>
+            </div>
+            <p class="ring-sub">Qs: <span id="qsChemistry">0/0</span></p>
+          </div>
+          <div class="card ring-card">
+            <h4>MATHS</h4>
+            <div class="ring-wrap">
+              <svg class="ring" viewBox="0 0 120 120">
+                <circle class="ring-bg" cx="60" cy="60" r="52"/>
+                <circle class="ring-fg ring-maths" id="ringMaths" cx="60" cy="60" r="52"/>
+              </svg>
+              <div class="ring-text"><strong id="pctMaths">0%</strong></div>
+            </div>
+            <p class="ring-sub">Qs: <span id="qsMaths">0/0</span></p>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-head"><h3>◑ Chapter Breakdown</h3></div>
+        <div class="chapter-rings-grid" id="chapterRingsGrid"></div>
+      </div>
+
+      <div class="analysis-stats">
+        <div class="card stat-card">
+          <div class="stat-icon">✎</div>
+          <div>
+            <p class="stat-label">Questions Done</p>
+            <strong id="statQs">0 / 0</strong>
+          </div>
+        </div>
+        <div class="card stat-card">
+          <div class="stat-icon">▤</div>
+          <div>
+            <p class="stat-label">Total Items</p>
+            <strong id="statItems">0 / 0</strong>
+          </div>
+        </div>
+        <div class="card stat-card">
+          <div class="stat-icon">◴</div>
+          <div>
+            <p class="stat-label">Hours Logged</p>
+            <strong id="statHours">0h</strong>
+          </div>
+        </div>
+        <div class="card stat-card">
+          <div class="stat-icon">⚡</div>
+          <div>
+            <p class="stat-label">Goal Streak</p>
+            <strong id="statStreak">0 days</strong>
+          </div>
+        </div>
+      </div>
+
+    </section>
+
+    <!-- ====== SETTINGS VIEW ====== -->
+    <section class="view" id="view-settings">
+
+      <div class="card">
+        <div class="card-head"><h3>🎯 Targets &amp; Dates</h3></div>
+        <div class="settings-grid">
+          <label>Main Goal Date<input type="date" id="setMainGoalDate"/></label>
+          <label>Daily Target (hours)
+            <select id="setDailyTarget">
+              <option value="5">5 hours</option>
+              <option value="6">6 hours</option>
+              <option value="7" selected>7 hours</option>
+              <option value="8">8 hours</option>
+              <option value="9">9 hours</option>
+              <option value="10">10 hours</option>
+            </select>
+          </label>
+          <label>1st Term Exam<input type="date" id="setExam1"/></label>
+          <label>Quarterly Exam<input type="date" id="setExam2"/></label>
+          <label>Half Yearly Exam<input type="date" id="setExam3"/></label>
+          <label>Pre-Board Exam<input type="date" id="setExam4"/></label>
+          <label>Annual Exam<input type="date" id="setExam5"/></label>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-head"><h3>🏫 School &amp; Coaching</h3></div>
+        <div class="settings-grid">
+          <label>School Start<input type="time" id="setSchoolStart" value="08:00"/></label>
+          <label>School End<input type="time" id="setSchoolEnd" value="14:30"/></label>
+          <label>Coaching Start<input type="time" id="setCoachingStart" value="16:30"/></label>
+          <label>Coaching End<input type="time" id="setCoachingEnd" value="19:00"/></label>
+          <label>Coaching Subject
+            <select id="setCoachingSubject">
+              <option value="Maths" selected>Maths</option>
+              <option value="Physics">Physics</option>
+              <option value="Chemistry">Chemistry</option>
+            </select>
+          </label>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-head"><h3>📅 Holidays &amp; Leaves</h3></div>
+        <div class="holiday-controls">
+          <input type="date" id="setHolidayDate"/>
+          <input type="text" id="setHolidayLabel" placeholder="Note (e.g. Diwali)" />
+          <button class="btn btn-primary" id="addHoliday">+ Add</button>
+        </div>
+        <ul class="holiday-list" id="holidayList"></ul>
+      </div>
+
+      <div class="card danger-card">
+        <div class="card-head"><h3>⚠ Danger Zone</h3></div>
+        <p class="muted">Reset all progress, hours, and custom items. Cannot be undone.</p>
+        <button class="btn btn-danger" id="resetAll">Reset All Data</button>
+      </div>
+
+      <div class="card">
+        <div class="card-head"><h3>📖 How to Use</h3></div>
+        <ol class="howto">
+          <li><strong>Tick checkboxes</strong> in Syllabus → each chapter expands to show Core Concepts, Formulas, Derivations, Question types, and counted Exercise/Example questions. Every tick is saved instantly.</li>
+          <li><strong>Log hours manually</strong> on the Dashboard. Use +0.5h / +1h / +1.5h / +2h quick buttons, or type any amount and hit Add (to increment) or Set (to overwrite today's total).</li>
+          <li><strong>Percentages</strong> = completed items ÷ total items. Each chapter, subject, and the entire PCM syllabus auto-calculates and shows as a neon ring.</li>
+          <li><strong>Daily target</strong>: if you're below your 6–8h goal after 6 PM, the strict coach overlay blocks the UI until you log more hours.</li>
+          <li><strong>Add custom tasks</strong>: every section has a "+ Add custom item" form. Use it for extra mock tests, revision passes, or teacher's worksheets.</li>
+          <li><strong>Editable lecture totals</strong>: for chapters where PW lecture count isn't fixed, use the "Set Total" input to define how many lectures, then tick each one.</li>
+          <li><strong>Streak system</strong>: every day you hit your daily target, the dot on the Discipline Streak bar turns neon green. The flame emoji intensifies as you build longer streaks (3, 7, 14+ days).</li>
+          <li><strong>Saved permanently</strong>: data is stored in 3 layers — IndexedDB (primary, survives most browser cleanups), localStorage (instant mirror), and sessionStorage (crash recovery). The "✓ Saved" indicator in the top-right flashes whenever your data is written. Even if you close the browser, restart your PC, or come back weeks later — your progress will be there.</li>
+        </ol>
+      </div>
+
+    </section>
+
+  </main>
+</div>
+
+<!-- ====== STRICT COACH OVERLAY ====== -->
+<div class="overlay" id="strictOverlay" hidden>
+  <div class="overlay-content">
+    <div class="overlay-mascot">😤</div>
+    <p class="overlay-tag">▸ TRAINING INCOMPLETE</p>
+    <h2>Get Back To Work.</h2>
+    <p class="overlay-msg" id="overlayMsg">You haven't completed today's training. Put the phone down and finish your hours.</p>
+    <div class="overlay-progress">
+      <div class="op-bar"><div class="op-fill" id="opFill"></div></div>
+      <p id="opProgressText">0h / 6h</p>
+    </div>
+    <div class="overlay-actions">
+      <button class="btn btn-primary" id="overlayLogNow">▸ Log Hours Now</button>
+      <button class="btn btn-secondary" id="overlayDismiss">View Plan Only</button>
+    </div>
+    <p class="overlay-foot">Non-essential features are dimmed.</p>
+  </div>
+</div>
+
+<div class="toast" id="toast" hidden></div>
+
+<script src="script.js"></script>
+</body>
+</html>
